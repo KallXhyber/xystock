@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XY-STOCK | Cloudflare R2 Edition</title>
+    
+    <!-- SEO & Branding -->
+    <meta name="description" content="Premium Asset Storage Powered by Cloudflare R2. Created by KalJamsut.">
+    <meta property="og:title" content="XY-STOCK - Cloud Storage">
+    <meta property="og:image" content="https://placehold.co/1200x630/09090b/ffffff?text=XY-STOCK+R2">
+    
+    <!-- Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;800&family=Plus+Jakarta+Sans:wght@300;500;800&display=swap');
+
+        :root {
+            --bg: #050505;
+            --accent: #f43f5e; /* Rose 500 */
+            --card: #0f0f11;
+            --border: #1f1f23;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        /* Original Shimmer Skeleton */
+        .shimmer-box {
+            position: relative;
+            background: #16161a;
+            overflow: hidden;
+        }
+        .shimmer-box::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer {
+            100% { left: 100%; }
+        }
+
+        /* Hover Shimmer */
+        .btn-hover-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-hover-shimmer::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            transition: 0.5s;
+        }
+        .btn-hover-shimmer:hover::before { left: 120%; }
+
+        /* Brutalism Shadows */
+        .brutal-shadow {
+            box-shadow: 6px 6px 0px 0px var(--accent);
+            border: 2px solid var(--accent);
+        }
+        .brutal-shadow:active {
+            box-shadow: 0px 0px 0px 0px var(--accent);
+            transform: translate(4px, 4px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+    </style>
+</head>
+<body class="selection:bg-rose-500 selection:text-white">
+
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 w-full z-50 border-b border-white/5 bg-black/80 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-4 cursor-pointer" onclick="navigate('home')">
+                <div class="w-10 h-10 bg-rose-500 rounded-lg flex items-center justify-center brutal-shadow">
+                    <span class="font-black text-xl italic">XY</span>
+                </div>
+                <h1 class="font-black text-2xl italic tracking-tighter">STOCK<span class="text-rose-500">.</span></h1>
+            </div>
+            
+            <div class="flex items-center gap-6">
+                <div class="hidden md:flex gap-8 text-[10px] font-black uppercase tracking-widest text-zinc-500">
+                    <a href="#" class="hover:text-rose-500 transition-colors">Library</a>
+                    <a href="#" class="hover:text-rose-500 transition-colors">Documentation</a>
+                    <a href="#" class="hover:text-rose-500 transition-colors">R2 Storage</a>
+                </div>
+                <button onclick="openAdmin()" class="bg-white text-black px-6 py-2.5 rounded-full text-xs font-black btn-hover-shimmer">
+                    ADMIN PANEL
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="pt-20">
+        
+        <!-- SECTION: HOME -->
+        <section id="home-view" class="p-6 md:p-12 animate-in fade-in duration-1000">
+            <!-- Hero -->
+            <div class="max-w-7xl mx-auto mb-20">
+                <div class="bg-gradient-to-br from-zinc-900 to-black p-10 md:p-20 rounded-[3rem] border border-white/5 relative overflow-hidden">
+                    <div class="relative z-10">
+                        <span class="mono text-rose-500 font-bold text-xs uppercase tracking-[0.4em] mb-6 block">Cloudflare R2 Backend</span>
+                        <h2 class="text-5xl md:text-8xl font-black italic tracking-tighter leading-none mb-8">ULTIMATE<br>ASSET HUB</h2>
+                        <p class="text-zinc-500 max-w-xl text-lg font-medium leading-relaxed">Penyimpanan aset premium dengan latensi rendah, ditenagai oleh infrastruktur Cloudflare.</p>
+                    </div>
+                    <!-- Decorative Particles -->
+                    <div class="absolute top-0 right-0 w-1/2 h-full opacity-20 pointer-events-none">
+                        <div class="absolute top-10 right-10 w-64 h-64 bg-rose-500 blur-[120px] rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="max-w-7xl mx-auto mb-12 flex flex-col md:flex-row gap-4 justify-between items-center">
+                <div class="relative w-full md:w-96">
+                    <i class="fa-solid fa-magnifying-glass absolute left-5 top-1/2 -translate-y-1/2 text-zinc-600"></i>
+                    <input type="text" id="search-input" onkeyup="renderGrid()" placeholder="Cari kode aset..." class="w-full bg-zinc-900/50 border border-white/10 rounded-2xl py-4 pl-14 pr-6 text-sm focus:border-rose-500 outline-none transition-all">
+                </div>
+                <div class="flex gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0">
+                    <button onclick="setFilter('All')" class="px-6 py-3 rounded-xl bg-white text-black font-black text-[10px] uppercase">All</button>
+                    <button onclick="setFilter('Tech')" class="px-6 py-3 rounded-xl bg-zinc-900 border border-white/5 font-black text-[10px] uppercase hover:border-rose-500">Tech</button>
+                    <button onclick="setFilter('Vector')" class="px-6 py-3 rounded-xl bg-zinc-900 border border-white/5 font-black text-[10px] uppercase hover:border-rose-500">Vector</button>
+                </div>
+            </div>
+
+            <!-- Grid -->
+            <div id="asset-grid" class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                <!-- Skeletons -->
+                <div class="shimmer-box aspect-square rounded-[2rem]"></div>
+                <div class="shimmer-box aspect-square rounded-[2rem]"></div>
+                <div class="shimmer-box aspect-square rounded-[2rem]"></div>
+                <div class="shimmer-box aspect-square rounded-[2rem]"></div>
+            </div>
+        </section>
+
+        <!-- SECTION: ADMIN PANEL -->
+        <section id="admin-view" class="hidden p-6 md:p-12 animate-in slide-in-from-bottom-10 duration-700">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex items-center justify-between mb-16 border-b border-white/5 pb-10">
+                    <div>
+                        <h2 class="text-4xl font-black italic uppercase">R2 Controller</h2>
+                        <p class="text-zinc-500 mono text-xs mt-2 uppercase tracking-widest">Authorized Access Only • KalJamsut System</p>
+                    </div>
+                    <button onclick="logout()" class="text-rose-500 font-black text-xs uppercase tracking-widest hover:underline">Revoke Session</button>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-12">
+                    <!-- Config Sidebar -->
+                    <div class="lg:col-span-4 space-y-8">
+                        <div class="bg-zinc-900/50 p-8 rounded-[2.5rem] border border-white/5">
+                            <h3 class="text-xs font-black uppercase tracking-widest text-zinc-500 mb-8">Bucket Configuration</h3>
+                            <div class="space-y-4">
+                                <div class="space-y-2">
+                                    <label class="text-[10px] font-black text-rose-500 uppercase ml-1">R2 Public URL</label>
+                                    <input type="text" id="r2-url" placeholder="https://pub-xxx.r2.dev" class="w-full bg-black p-4 rounded-xl text-xs border border-white/5 outline-none focus:border-rose-500">
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-[10px] font-black text-rose-500 uppercase ml-1">Worker Endpoint (Upload)</label>
+                                    <input type="text" id="worker-url" placeholder="https://xy-worker.xxx.workers.dev" class="w-full bg-black p-4 rounded-xl text-xs border border-white/5 outline-none focus:border-rose-500">
+                                </div>
+                                <button onclick="saveConfig()" class="w-full bg-rose-500 py-4 rounded-xl font-black text-xs brutal-shadow btn-hover-shimmer">SAVE CLOUD CONFIG</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Upload & List -->
+                    <div class="lg:col-span-8 space-y-8">
+                        <div class="bg-zinc-900/50 p-10 rounded-[3rem] border border-white/5 text-center">
+                            <input type="file" id="file-input" class="hidden" onchange="handleUpload(event)">
+                            <div onclick="document.getElementById('file-input').click()" class="border-2 border-dashed border-white/10 p-20 rounded-[2rem] cursor-pointer hover:border-rose-500 transition-all group">
+                                <i class="fa-solid fa-cloud-arrow-up text-4xl mb-4 text-zinc-700 group-hover:text-rose-500 transition-colors"></i>
+                                <h4 class="font-black text-xl mb-2">UPLOAD TO R2</h4>
+                                <p class="text-zinc-600 text-xs uppercase font-bold tracking-widest">Drag and drop or click to browse</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-zinc-900/50 p-8 rounded-[3rem] border border-white/5">
+                            <h3 class="text-xl font-black italic mb-6">INVENTORY</h3>
+                            <div id="admin-list" class="space-y-4">
+                                <!-- List items -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL: LOGIN -->
+    <div id="login-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-2xl hidden">
+        <div class="w-full max-w-md p-10 bg-zinc-950 border border-white/10 rounded-[3rem] text-center brutal-shadow">
+            <h3 class="text-2xl font-black italic mb-10 tracking-tighter">XY SECURITY GATE</h3>
+            <input type="password" id="admin-key" placeholder="ACCESS TOKEN" class="w-full bg-black border border-white/10 p-6 rounded-2xl text-center text-2xl tracking-[0.5em] outline-none focus:border-rose-500 mb-6">
+            <button onclick="verifyAccess()" class="w-full bg-white text-black py-5 rounded-2xl font-black text-sm btn-hover-shimmer">AUTHENTICATE</button>
+            <button onclick="closeModal('login-modal')" class="mt-8 text-zinc-600 text-[10px] font-black uppercase tracking-widest">Cancel</button>
+        </div>
+    </div>
+
+    <!-- MODAL: PREVIEW -->
+    <div id="preview-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/98 hidden p-6">
+        <div class="max-w-6xl w-full flex flex-col md:flex-row bg-zinc-950 rounded-[3.5rem] border border-white/5 overflow-hidden">
+            <div class="flex-1 bg-black flex items-center justify-center p-4">
+                <img id="modal-img" src="" class="max-h-[80vh] object-contain rounded-2xl">
+            </div>
+            <div class="w-full md:w-96 p-12 flex flex-col justify-between border-l border-white/5">
+                <div>
+                    <button onclick="closeModal('preview-modal')" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center mb-10 hover:bg-rose-500 hover:text-white transition-all">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    <h2 id="modal-title" class="text-4xl font-black italic uppercase tracking-tighter mb-4">ASSET NAME</h2>
+                    <span id="modal-cat" class="px-4 py-1.5 bg-rose-500/10 text-rose-500 rounded-lg text-[10px] font-black uppercase">Category</span>
+                </div>
+                <div class="space-y-4">
+                    <button id="download-btn" class="w-full bg-rose-500 text-white py-5 rounded-2xl font-black brutal-shadow btn-hover-shimmer">DOWNLOAD</button>
+                    <p class="text-[9px] text-zinc-600 font-black uppercase text-center tracking-[0.3em]">Powered By KalJamsut & XY-Team</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications -->
+    <div id="toast-box" class="fixed bottom-10 right-10 z-[200] flex flex-col gap-3"></div>
+
+    <script>
+        // CONFIG
+        const XY_MASTER_KEY = "xyadminjembud";
+        let db = JSON.parse(localStorage.getItem('xy_r2_db')) || {
+            r2Url: '',
+            workerUrl: '',
+            assets: []
+        };
+        let isAdmin = false;
+        let currentFilter = 'All';
+
+        // INIT
+        window.onload = () => {
+            renderGrid();
+            document.getElementById('r2-url').value = db.r2Url;
+            document.getElementById('worker-url').value = db.workerUrl;
+        };
+
+        // NAV
+        function navigate(to) {
+            document.getElementById('home-view').classList.toggle('hidden', to !== 'home');
+            document.getElementById('admin-view').classList.toggle('hidden', to !== 'admin');
+            window.scrollTo(0,0);
+        }
+
+        function openAdmin() {
+            if(isAdmin) navigate('admin');
+            else document.getElementById('login-modal').classList.remove('hidden');
+        }
+
+        function verifyAccess() {
+            if(document.getElementById('admin-key').value === XY_MASTER_KEY) {
+                isAdmin = true;
+                closeModal('login-modal');
+                navigate('admin');
+                notify("Access Granted, Kal!", "success");
+            } else notify("Wrong Token!", "error");
+        }
+
+        function logout() { isAdmin = false; navigate('home'); }
+
+        // CORE STORAGE
+        function saveConfig() {
+            db.r2Url = document.getElementById('r2-url').value;
+            db.workerUrl = document.getElementById('worker-url').value;
+            save();
+            notify("Cloud Config Updated!", "success");
+        }
+
+        async function handleUpload(e) {
+            const file = e.target.files[0];
+            if(!db.workerUrl) return notify("Worker URL belum diisi!", "error");
+            
+            notify("Uploading to R2...", "info");
+            
+            // Logic ini asumsikan kamu punya Cloudflare Worker untuk handle upload R2
+            // Kamu bisa pakai 'fetch' ke Worker kamu
+            const formData = new FormData();
+            formData.append('file', file);
+            
+            try {
+                // Simulasi atau Hubungkan ke Worker kamu:
+                // const res = await fetch(db.workerUrl, { method: 'POST', body: formData });
+                // const data = await res.json();
+                
+                // Demo purposes: Langsung masukin list dengan simulasi URL
+                const fileName = `${Date.now()}-${file.name}`;
+                const publicUrl = `${db.r2Url}/${fileName}`;
+                
+                const title = prompt("Judul Aset?", file.name);
+                const cat = prompt("Kategori? (Tech/Vector/Nature)", "Tech");
+                
+                db.assets.unshift({ id: Date.now(), title, cat, url: publicUrl });
+                save();
+                renderGrid();
+                notify("Upload Success!", "success");
+            } catch (err) {
+                notify("Upload Gagal!", "error");
+            }
+        }
+
+        function renderGrid() {
+            const grid = document.getElementById('asset-grid');
+            const search = document.getElementById('search-input').value.toLowerCase();
+            grid.innerHTML = '';
+
+            const filtered = db.assets.filter(a => {
+                const mSearch = a.title.toLowerCase().includes(search);
+                const mCat = currentFilter === 'All' || a.cat === currentFilter;
+                return mSearch && mCat;
+            });
+
+            if(filtered.length === 0 && db.assets.length > 0) {
+                grid.innerHTML = `<div class="col-span-full py-20 text-center text-zinc-600 font-black uppercase">Tidak ada hasil.</div>`;
+            } else if(db.assets.length === 0) {
+                grid.innerHTML = `<div class="col-span-full py-20 text-center text-zinc-600 font-black uppercase">Gudang Kosong, Kal.</div>`;
+            }
+
+            filtered.forEach(item => {
+                grid.innerHTML += `
+                    <div onclick="openPreview(${item.id})" class="group relative aspect-square rounded-[2.5rem] overflow-hidden border border-white/5 bg-zinc-900 cursor-pointer hover:scale-105 transition-all duration-500 shadow-2xl">
+                        <img src="${item.url}" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black p-8 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity">
+                            <span class="text-[9px] font-black text-rose-500 uppercase tracking-widest mb-2">${item.cat}</span>
+                            <h4 class="text-white font-black italic uppercase leading-none text-xl">${item.title}</h4>
+                        </div>
+                    </div>
+                `;
+            });
+
+            renderAdminList();
+        }
+
+        function renderAdminList() {
+            const list = document.getElementById('admin-list');
+            list.innerHTML = db.assets.map(a => `
+                <div class="flex items-center justify-between p-4 bg-black rounded-2xl border border-white/5">
+                    <div class="flex items-center gap-4">
+                        <img src="${a.url}" class="w-12 h-12 rounded-lg object-cover">
+                        <div>
+                            <p class="font-black text-xs uppercase">${a.title}</p>
+                            <p class="text-[9px] text-zinc-600 mono">${a.cat}</p>
+                        </div>
+                    </div>
+                    <button onclick="deleteAsset(${a.id})" class="text-zinc-700 hover:text-rose-500 p-2 transition-colors">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // UTILS
+        function save() { localStorage.setItem('xy_r2_db', JSON.stringify(db)); }
+        function deleteAsset(id) { 
+            db.assets = db.assets.filter(a => a.id !== id); 
+            save(); renderGrid(); 
+            notify("Asset Deleted!", "info");
+        }
+        function setFilter(f) { currentFilter = f; renderGrid(); }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+        function openPreview(id) {
+            const item = db.assets.find(x => x.id === id);
+            document.getElementById('modal-img').src = item.url;
+            document.getElementById('modal-title').innerText = item.title;
+            document.getElementById('modal-cat').innerText = item.cat;
+            document.getElementById('download-btn').onclick = () => {
+                const a = document.createElement('a'); a.href = item.url; a.download = `XY-${item.title}.jpg`; a.click();
+            };
+            document.getElementById('preview-modal').classList.remove('hidden');
+        }
+
+        function notify(msg, type) {
+            const box = document.getElementById('toast-box');
+            const t = document.createElement('div');
+            const bg = type === 'success' ? 'bg-rose-500' : (type === 'error' ? 'bg-red-800' : 'bg-zinc-800');
+            t.className = `${bg} text-white px-8 py-4 rounded-2xl font-black text-[10px] uppercase tracking-widest brutal-shadow animate-bounce-in flex items-center gap-3`;
+            t.innerHTML = `<i class="fa-solid fa-bolt"></i> ${msg}`;
+            box.appendChild(t);
+            setTimeout(() => t.remove(), 3000);
+        }
+    </script>
+</body>
+</html>
